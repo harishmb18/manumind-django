@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="executive-bar">
+    <div class="executive-glow"></div>
+    <div class="executive-content">
+        <h2>AI Industrial Intelligence Overview</h2>
+        <div class="executive-metrics">
+            <div>Total Machines: <span class="counter" data-target="{{ machine_count }}">0</span></div>
+            <div>Plants: <span class="counter" data-target="{{ plant_count }}">0</span></div>
+            <div>Active Alerts: <span class="counter" data-target="{{ alert_count }}">0</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="risk-breakdown">
+    <h3>Machine Risk Breakdown</h3>
+    <div class="risk-bars">
+        <div class="risk-item high">
+            <span>High</span>
+            <span class="counter" data-target="{{ high_count }}">0</span>
+        </div>
+        <div class="risk-item medium">
+            <span>Medium</span>
+            <span class="counter" data-target="{{ medium_count }}">0</span>
+        </div>
+        <div class="risk-item low">
+            <span>Low</span>
+            <span class="counter" data-target="{{ low_count }}">0</span>
+        </div>
+    </div>
+</section>
+
+<section class="trend-section">
+    <h3>Machine Risk Trend (Avg OEE Last 7 Days)</h3>
+    <canvas id="riskTrendChart"></canvas>
+</section>
+
+<section class="top-risk">
+    <h3>Top Critical Machines</h3>
+    <table class="risk-table">
+        <thead>
+            <tr>
+                <th>Machine</th>
+                <th>Risk Score</th>
+                <th>Level</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in top_risks %}
+            <tr class="{{ r.risk_level|lower }}">
+                <td>{{ r.machine_name }}</td>
+                <td>{{ r.risk_score }}</td>
+                <td>
+                    <span class="risk-badge {{ r.risk_level|lower }}">
+                        {{ r.risk_level }}
+                    </span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">
+                    <div class="empty-state">No machine risks are available yet.</div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{{ trend_labels|json_script:"trend-labels" }}
+{{ trend_values|json_script:"trend-values" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+/* Animated Counters */
+document.querySelectorAll('.counter').forEach(counter => {
+    const target = +counter.getAttribute('data-target');
+    let count = 0;
+    const speed = 20;
+
+    const updateCount = () => {
+        const increment = target / speed;
+        if (count < target) {
+            count += increment;
+            counter.innerText = Math.ceil(count);
+            requestAnimationFrame(updateCount);
+        } else {
+            counter.innerText = target;
+        }
+    };
+    updateCount();
+});
+
+/* Chart with Gradient + Smooth Curve */
+const ctx = document.getElementById('riskTrendChart').getContext('2d');
+const trendLabels = JSON.parse(document.getElementById('trend-labels').textContent);
+const trendValues = JSON.parse(document.getElementById('trend-values').textContent);
+
+const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+gradient.addColorStop(0, 'rgba(0,255,255,0.6)');
+gradient.addColorStop(1, 'rgba(0,255,255,0.05)');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: trendLabels,
+        datasets: [{
+            label: 'Average OEE %',
+            data: trendValues,
+            borderColor: '#00ffff',
+            backgroundColor: gradient,
+            fill: true,
+            tension: 0.4,
+            borderWidth: 3
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: '#fff' }
+            }
+        },
+        scales: {
+            y: {
+                min: 0,
+                max: 100,
+                ticks: { color: '#ccc' },
+                grid: { color: 'rgba(255,255,255,0.05)' }
+            },
+            x: {
+                ticks: { color: '#ccc' },
+                grid: { color: 'rgba(255,255,255,0.05)' }
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

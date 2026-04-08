@@ -1,0 +1,42 @@
+{% extends "auth_base.html" %}
+{% block content %}
+
+<div class="login-layout">
+
+    <div class="login-card">
+
+        <header class="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Access your AI-powered industrial workspace</p>
+        </header>
+
+        {% if error %}
+        <p class="form-error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button class="btn-glow full-width">Login</button>
+
+        </form>
+
+        <footer class="auth-footer">
+            <span>New organization?</span>
+            <a href="{% url 'auth:register' %}">Create Account</a>
+        </footer>
+
+    </div>
+
+</div>
+
+{% endblock %}

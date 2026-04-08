@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-header">
+<div>
+<h2>Machine Registry</h2>
+<p>Operational asset management</p>
+</div>
+
+<div class="page-actions">
+<a href="{% url 'machine:create_machine' %}" class="btn-glow">+ Add Machine</a>
+</div>
+</section>
+
+<section class="page-content">
+
+<table class="table-modern">
+<thead>
+<tr>
+<th>Name</th>
+<th>Plant</th>
+<th>Type</th>
+<th>Cost/hr</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for machine in machines %}
+<tr>
+<td>{{ machine.name }}</td>
+<td>{{ machine.plant_name }}</td>
+<td>{{ machine.machine_type }}</td>
+<td>{{ machine.cost_per_hour }}</td>
+<td class="table-actions">
+<a href="{% url 'machine:edit_machine' machine.id %}" class="btn">Edit</a>
+<form method="post" action="{% url 'machine:delete_machine' machine.id %}" class="inline-form">
+{% csrf_token %}
+<button type="submit" class="btn btn-danger">Delete</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="5">
+<div class="empty-state">No machines are available yet.</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+</section>
+
+{% endblock %}

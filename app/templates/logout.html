@@ -1,0 +1,21 @@
+{% extends "auth_base.html" %}
+{% block content %}
+
+<section class="login-layout">
+    <div class="login-card logout-card">
+        <header class="auth-header">
+            <h2>Logging Out</h2>
+            <p>Securing your industrial workspace and redirecting to sign-in.</p>
+        </header>
+        <div class="loader"></div>
+        <a href="{% url 'auth:login' %}" class="btn-glow full-width">Return To Login</a>
+    </div>
+</section>
+
+<script>
+    setTimeout(function () {
+        window.location.href = "{% url 'auth:login' %}";
+    }, 2000);
+</script>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-header">
+<div>
+<h2>Shift Planner</h2>
+<p>Manage plant-level working windows</p>
+</div>
+
+<div class="page-actions">
+<a href="{% url 'shift:create_shift' %}" class="btn-glow">+ Add Shift</a>
+</div>
+</section>
+
+<section class="page-content">
+
+<table class="table-modern">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Plant</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for shift in shifts %}
+    <tr>
+        <td>{{ shift.shift_name }}</td>
+        <td>{{ shift.plant_name }}</td>
+        <td>{{ shift.start_time }}</td>
+        <td>{{ shift.end_time }}</td>
+        <td class="table-actions">
+            <a href="{% url 'shift:edit_shift' shift.id %}" class="btn">Edit</a>
+            <form method="post" action="{% url 'shift:delete_shift' shift.id %}" class="inline-form">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">
+            <div class="empty-state">No shifts are available yet.</div>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+</section>
+
+{% endblock %}

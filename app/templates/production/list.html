@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-header">
+<div>
+<h2>Production Intelligence</h2>
+<p>Live production metrics and machine performance logs</p>
+</div>
+
+<div class="page-actions">
+<a href="{% url 'production:create_log' %}" class="btn-glow">+ New Log</a>
+</div>
+</section>
+
+<section class="page-content">
+
+<table class="table-modern">
+<thead>
+<tr>
+<th>Date</th>
+<th>Machine</th>
+<th>Units</th>
+<th>Downtime</th>
+<th>Energy</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for log in logs %}
+<tr>
+<td>{{ log.production_date }}</td>
+<td>{{ log.machine_name }}</td>
+<td>{{ log.units_produced }}</td>
+<td>{{ log.downtime_minutes }}</td>
+<td>{{ log.energy_consumed }}</td>
+<td class="table-actions">
+<a href="{% url 'production:edit_log' log.id %}" class="btn">Edit</a>
+<form method="post" action="{% url 'production:delete_log' log.id %}" class="inline-form">
+{% csrf_token %}
+<button type="submit" class="btn btn-danger">Delete</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="6">
+<div class="empty-state">No production logs are available yet.</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+</section>
+
+{% endblock %}

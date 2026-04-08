@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-header">
+<div>
+<h2>Plant Overview</h2>
+<p>Global production facility management</p>
+</div>
+
+<div class="page-actions">
+<a href="{% url 'plant:create_plant' %}" class="btn-glow">+ Add Plant</a>
+</div>
+</section>
+
+<section class="page-content">
+
+<table class="table-modern">
+<thead>
+<tr>
+<th>Name</th>
+<th>Location</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for plant in plants %}
+<tr>
+<td>{{ plant.name }}</td>
+<td>{{ plant.location }}</td>
+<td class="table-actions">
+<a href="{% url 'plant:edit_plant' plant.id %}" class="btn">Edit</a>
+<form method="post" action="{% url 'plant:delete_plant' plant.id %}" class="inline-form">
+{% csrf_token %}
+<button type="submit" class="btn btn-danger">Delete</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="3">
+<div class="empty-state">No plants are available yet.</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+</section>
+
+{% endblock %}

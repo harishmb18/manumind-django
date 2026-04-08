@@ -1,0 +1,1 @@
+"""ManuMind Django application package."""

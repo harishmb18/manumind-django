@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-header">
+<div>
+<h2>Maintenance Control</h2>
+<p>Preventive and corrective maintenance tracking</p>
+</div>
+
+<div class="page-actions">
+<a href="{% url 'maintenance:create_maintenance' %}" class="btn-glow">+ Add Record</a>
+</div>
+</section>
+
+<section class="page-content">
+
+<table class="table-modern">
+<thead>
+<tr>
+<th>Date</th>
+<th>Machine</th>
+<th>Type</th>
+<th>Cost</th>
+<th>Downtime</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for record in records %}
+<tr>
+<td>{{ record.maintenance_date }}</td>
+<td>{{ record.machine_name }}</td>
+<td>{{ record.maintenance_type }}</td>
+<td>{{ record.cost }}</td>
+<td>{{ record.downtime_minutes }}</td>
+<td class="table-actions">
+<a href="{% url 'maintenance:edit_maintenance' record.id %}" class="btn">Edit</a>
+<form method="post" action="{% url 'maintenance:delete_maintenance' record.id %}" class="inline-form">
+{% csrf_token %}
+<button type="submit" class="btn btn-danger">Delete</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="6">
+<div class="empty-state">No maintenance records are available yet.</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+</section>
+
+{% endblock %}

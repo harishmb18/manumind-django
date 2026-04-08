@@ -1,0 +1,103 @@
+{% extends "auth_base.html" %}
+{% block content %}
+
+<div class="register-layout">
+
+    <!-- LEFT PANEL -->
+    <section class="register-visual">
+
+        <div class="visual-content">
+            <h1>Launch Your AI Factory</h1>
+            <p>
+                Build intelligent manufacturing systems.
+                Monitor performance. Optimize cost.
+                Predict risk in real time.
+            </p>
+
+            <ul class="feature-list">
+                <li>&#10003; Real-time OEE Analytics</li>
+                <li>&#10003; AI Risk Detection</li>
+                <li>&#10003; Cost Optimization Engine</li>
+                <li>&#10003; Multi-Plant Architecture</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <section class="register-form-panel">
+
+        <div class="auth-card wide">
+
+            <header class="auth-header">
+                <h2>Create Organization</h2>
+                <p>Start your AI-powered industrial workspace</p>
+            </header>
+
+            {% if error %}
+            <p class="form-error">{{ error }}</p>
+            {% endif %}
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+
+                <div class="form-section">
+                    <h4>Organization Details</h4>
+
+                    <div class="form-grid">
+                        <div>
+                            <label>Organization Name</label>
+                            <input type="text" name="organization_name" required>
+                        </div>
+
+                        <div>
+                            <label>Industry</label>
+                            <select name="industry">
+                                <option>Manufacturing</option>
+                                <option>Automotive</option>
+                                <option>Energy</option>
+                                <option>Pharma</option>
+                                <option>Electronics</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>Admin Account</h4>
+
+                    <div class="form-grid">
+                        <div>
+                            <label>Full Name</label>
+                            <input type="text" name="full_name" required>
+                        </div>
+
+                        <div>
+                            <label>Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+
+                        <div class="full-span">
+                            <label>Password</label>
+                            <input type="password" name="password" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-glow full-width">Create Organization</button>
+
+            </form>
+
+            <footer class="auth-footer">
+                <span>Already registered?</span>
+                <a href="{% url 'auth:login' %}">Login</a>
+            </footer>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+

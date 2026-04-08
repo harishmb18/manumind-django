@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-header">
+    <div>
+        <h2>{% if maintenance %}Edit Maintenance Record{% else %}Add Maintenance Record{% endif %}</h2>
+        <p>Track preventive and corrective maintenance</p>
+    </div>
+</section>
+
+<section class="page-content">
+
+{% if error %}
+<p class="form-error">{{ error }}</p>
+{% endif %}
+
+<form method="post" class="ai-form">
+{% csrf_token %}
+
+<div class="form-grid">
+
+<div class="field">
+    <select name="machine" required>
+        <option value="" disabled {% if not maintenance %}selected{% endif %}></option>
+        {% for machine in machines %}
+        <option value="{{ machine.id }}" {% if maintenance and machine.id == maintenance.machine_id %}selected{% endif %}>{{ machine.name }}</option>
+        {% endfor %}
+    </select>
+    <label>Machine</label>
+    <span class="field-line"></span>
+</div>
+
+<div class="field">
+    <input type="date" name="maintenance_date" required placeholder=" " value="{% if maintenance and maintenance.maintenance_date %}{{ maintenance.maintenance_date|date:'Y-m-d' }}{% endif %}">
+    <label>Maintenance Date</label>
+    <span class="field-line"></span>
+</div>
+
+<div class="field">
+    <select name="maintenance_type">
+        <option value="" disabled {% if not maintenance %}selected{% endif %}></option>
+        <option {% if maintenance and maintenance.maintenance_type == 'Preventive' %}selected{% endif %}>Preventive</option>
+        <option {% if maintenance and maintenance.maintenance_type == 'Corrective' %}selected{% endif %}>Corrective</option>
+        <option {% if maintenance and maintenance.maintenance_type == 'Emergency' %}selected{% endif %}>Emergency</option>
+    </select>
+    <label>Maintenance Type</label>
+    <span class="field-line"></span>
+</div>
+
+<div class="field">
+    <input type="number" name="downtime_minutes" placeholder=" " value="{% if maintenance %}{{ maintenance.downtime_minutes }}{% endif %}">
+    <label>Downtime (Minutes)</label>
+    <span class="field-line"></span>
+</div>
+
+<div class="field form-full">
+    <textarea name="description" rows="4" placeholder=" ">{% if maintenance %}{{ maintenance.description }}{% endif %}</textarea>
+    <label>Description</label>
+    <span class="field-line"></span>
+</div>
+
+<div class="field form-full">
+    <input type="number" step="0.01" name="cost" placeholder=" " value="{% if maintenance %}{{ maintenance.cost }}{% endif %}">
+    <label>Maintenance Cost</label>
+    <span class="field-line"></span>
+</div>
+
+</div>
+
+<div class="form-actions">
+    <button type="submit" class="btn-glow submit-btn">
+        <span class="btn-text">{% if maintenance %}Update Maintenance{% else %}Save Maintenance{% endif %}</span>
+        <span class="btn-loader"></span>
+    </button>
+</div>
+
+</form>
+
+</section>
+
+{% endblock %}
